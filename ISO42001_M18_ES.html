@@ -140,7 +140,9 @@ html,body{height:100%;overflow:hidden;font-family:'Inter',sans-serif;background:
 <div id="shell">
   <div id="progress-wrap"><div id="progress-bar"></div></div>
   <div id="topbar"><div id="course-label">ISO/IEC 42001:2023 — Lead Auditor &amp; Implementer · ES</div><div id="slide-counter">1 / 13</div></div>
-  <div id="stage"><div class="slide slide-cover active" data-index="0">
+  
+    <button class="bvi-banner" onclick="bviOpen()">&#9654;&nbsp;<strong>Resumen del bloque en v&iacute;deo</strong><span class="bvi-banner-sub">&nbsp;&middot;&nbsp;Módulos 10–18</span></button>
+    <div id="stage"><div class="slide slide-cover active" data-index="0">
 <div class="cover-badge">Módulo 18 de 18</div>
 <div class="cover-module">ISO/IEC 42001:2023 · Lead Auditor &amp; Implementer · ES</div>
 <div class="cover-clause">Módulo 18 — Simulacro de Examen PECB</div>
@@ -247,4 +249,62 @@ function toggleAcc(btn){btn.closest('.acc-item').classList.toggle('open');}
 function switchCase(btn,id){document.querySelectorAll('.case-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.case-pnl').forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById('cp-'+id).classList.add('active');}
 var C=0,TOTAL=13,QS=[3, 4, 5, 6, 7, 8],QA={3:false,4:false,5:false,6:false,7:false,8:false},QC={3:2,4:2,5:1,6:2,7:1,8:1},QSC={3:false,4:false,5:false,6:false,7:false,8:false},FB={3:{ok:"✅ Correcto. El alcance del SGSIA (§ 4.3) debe ser lo suficientemente específico para que el auditor pueda verificar qué sistemas están incluidos y cuáles excluidos. 'Todos los sistemas de IA' sin definir qué sistemas existen y con qué criterios se clasifican no permite planificar ni ejecutar la auditoría. La etapa 1 precisamente sirve para verificar que la documentación, incluyendo el alcance, es adecuada para proceder a la etapa 2.",fail:"❌ Incorrecto. El alcance no necesita listar cada sistema por nombre si define claramente los criterios de inclusión. Pero 'todos los sistemas de IA' sin criterios, sin inventario y sin límites organizativos no es un alcance verificable — que es lo que la etapa 1 debe confirmar."},4:{ok:"✅ Correcto. El control A.6.5 para sistemas que toman decisiones sobre personas requiere verificación específica de equidad y fairness, no solo métricas de desempeño global. Un proceso de QA de tecnología general que solo mide AUC y regresión no cumple el A.6.5 de ISO 42001 para un sistema de crédito. El SoA dice 'Sí implementado' pero la evidencia muestra implementación parcial — NC.",fail:'❌ Incorrecto. AUC de 0,91 es una métrica de desempeño global que no mide si el sistema trata de forma diferente a grupos demográficos protegidos. El A.6.5 de ISO 42001 para sistemas de crédito exige fairness testing específico — que es la principal diferencia respecto al QA convencional de software.'},5:{ok:'✅ Correcto. La ISO 19011 establece el principio de abordaje basado en riesgos para la planificación de la auditoría. Los sistemas de alto riesgo (scoring de crédito y detección de fraude) tienen mayor potencial de impacto sobre personas y representan el núcleo del SGSIA desde la perspectiva de § 6.1.4 (AIIA) y A.5.2 (impacto en individuos). La distribución 80/20 refleja este enfoque.',fail:'❌ Incorrecto. Dividir el tiempo en partes iguales independientemente del riesgo viola el principio de abordaje basado en riesgos de ISO 19011. Los sistemas de alto riesgo deben recibir mayor cobertura auditora — es el principio fundamental de la planificación eficiente de la auditoría.'},6:{ok:'✅ Correcto. Las capturas preparadas para la auditoría son evidencia preparada — no objetiva. El auditor no puede verificar que representan el estado real del sistema ni descartar que hayan sido modificadas para la auditoría. El principio de abordaje basado en evidencias (ISO 19011) requiere evidencias verificables y objetivas. Si el dashboard está en mantenimiento, el auditor debe organizar una demostración verificada.',fail:'❌ Incorrecto. Las capturas preparadas para la auditoría no son evidencia objetiva — pueden ser preparadas para mostrar lo que la organización quiere mostrar. El auditor debe acceder directamente al sistema de monitorización o a un equivalente verificable, no a screenshots seleccionados por la empresa.'},7:{ok:'✅ Correcto. Las tres NCs (ausencia de AIIA para sistema de scoring, canal de revisión no operativo, fairness testing ausente) son todas NC Mayores: (1) la AIIA es un requisito fundamental de § 6.1.4; (2) el canal de revisión es un control crítico del SGSIA (A.8.5); (3) el fairness testing es la verificación mínima antes del despliegue de cualquier sistema que afecte a personas (A.6.5). Con 3 NC Mayores, no se recomienda la certificación.',fail:'❌ Incorrecto. Las tres NCs identificadas son NC Mayores, no Menores. La ausencia de AIIA, la inoperatividad del canal de revisión humana y la ausencia de fairness testing son incumplimientos de requisitos fundamentales del SGSIA — no son incumplimientos puntuales ni correcciones menores. Con NCs Mayores abiertas no se puede emitir el certificado.'},8:{ok:"✅ Correcto. La NC prescribe la solución: dice que la empresa debe implementar fairness testing 'con métricas de paridad demográfica por género y edad', 'con frecuencia mínima mensual' y 'reportando al comité de riesgos de IA'. El auditor describe incumplimientos con evidencia y referencia normativa — no diseña la solución. La empresa decide cómo corregir: qué métricas, qué frecuencia, a quién reportar. Eso es responsabilidad del implementer, no del auditor.",fail:"❌ Incorrecto. Una NC que prescribe la solución (métricas específicas, frecuencia mensual, canal de reporte) confunde el rol del auditor con el del implementer. El auditor identifica el incumprimiento; la empresa decide cómo resolverlo. La NC debería decir: 'El sistema de aprobación de crédito fue desplegado el [fecha] sin evidencia de verificación de fairness. Referencia: ISO 42001 Anexo A, control A.6.5. Achado: ausencia de proceso de verificación de equidad antes del despliegue.'"}},NEXT_MSG='🎓 ¡Enhorabuena! Has completado el curso completo de 18 módulos ISO/IEC 42001:2023 Lead Auditor & Implementer. ¡Buena suerte en tu examen PECB!',RETRY_MSG='Recomendación: Repasa los conceptos del slide 9, practica el simulacro de nuevo y programa tu examen PECB. ¡Estás preparado!';
 
-initDots();updUI();</script></body></html>
+initDots();updUI();</script>
+<!-- BLOQUE-VIDEO-INTRO -->
+<div class="bvi-overlay" id="bviOverlay" role="dialog" aria-label="V&iacute;deo resumen del bloque" aria-modal="true">
+  <div class="bvi-card">
+    <button class="bvi-close" onclick="bviClose()" aria-label="Cerrar">&times;</button>
+    <div class="bvi-stage" id="bviStage"></div>
+    <div class="bvi-bar"><div class="bvi-fill" id="bviFill"></div></div>
+    <div class="bvi-ctrls">
+      <button class="bvi-play" id="bviPlay" onclick="bviToggle()">Pausa</button>
+      <span class="bvi-label">Resumen · Módulos 10–18</span>
+    </div>
+    <audio id="bviAudio" src="media/bloque-3.mp3" preload="metadata"></audio>
+  </div>
+</div>
+<style>
+.bvi-banner{display:block;width:calc(100% + 24px);margin:8px -12px 0;border:none;cursor:pointer;background:#5B4B8A;color:#fff;padding:9px 14px;font:600 13.5px/1.35 Inter,system-ui,sans-serif;text-align:center;flex-shrink:0;letter-spacing:.2px}
+.bvi-banner:hover{background:#4a3d73}
+.bvi-banner strong{font-weight:800}
+.bvi-banner-sub{opacity:.82;font-weight:600}
+.bvi-overlay{position:fixed;inset:0;z-index:9999;background:rgba(15,20,30,.74);display:none;align-items:center;justify-content:center;padding:18px}
+.bvi-overlay.on{display:flex}
+.bvi-card{position:relative;width:min(760px,96vw);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.45);font-family:Inter,system-ui,sans-serif}
+.bvi-close{position:absolute;top:6px;right:12px;z-index:5;background:transparent;border:none;font-size:28px;line-height:1;color:#54657A;cursor:pointer}
+.bvi-stage{position:relative;aspect-ratio:16/9;background:#fff;border-bottom:1px solid #E3E9EF}
+.bvi-stage::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:#5B4B8A;z-index:2}
+.bvi-scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 8%;opacity:0;transition:opacity .5s}
+.bvi-scene.on{opacity:1}
+.bvi-k{font:700 12px/1 Inter,sans-serif;letter-spacing:3px;color:#5B4B8A;margin-bottom:14px;text-transform:uppercase}
+.bvi-t{font-family:'DM Serif Display',Georgia,serif;color:#1A3A5C;font-weight:400;font-size:clamp(22px,4.6vw,38px);line-height:1.14;margin:0}
+.bvi-s{color:#54657A;font-size:clamp(14px,2.5vw,18px);margin-top:12px;max-width:44ch}
+.bvi-bar{height:6px;background:#E3E9EF}
+.bvi-fill{height:100%;width:0;background:#5B4B8A;transition:width .25s linear}
+.bvi-ctrls{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.bvi-play{background:#E85820;color:#fff;border:none;border-radius:7px;padding:9px 18px;font:700 14px Inter,sans-serif;cursor:pointer}
+.bvi-label{color:#54657A;font-size:13px}
+</style>
+<script>
+(function(){
+  var scenes = [{"f": 0.0, "k": "ISO 42001 · Bloque 3", "t": "Auditar y certificar", "s": "Módulos 10 a 18"}, {"f": 0.14, "k": "Módulos 10-12", "t": "Auditar el sistema", "s": "Del terreno al informe final"}, {"f": 0.38, "k": "Módulos 13-14", "t": "Casos reales", "s": "AWS, Microsoft y KPMG"}, {"f": 0.56, "k": "Módulo 15", "t": "Tres marcos, una estrategia", "s": "EU AI Act, NIST e ISO 42001"}, {"f": 0.72, "k": "Módulos 16-17", "t": "Latinoamérica y herramientas", "s": "LGPD, PL 2338 y el Lead Implementer"}, {"f": 0.88, "k": "Módulo 18", "t": "Preparación final", "s": "30 preguntas tipo examen · cursosiso.com"}];
+  var stage=document.getElementById('bviStage'), h='';
+  scenes.forEach(function(s,i){
+    h+='<div class="bvi-scene'+(i===0?' on':'')+'" data-i="'+i+'"><div class="bvi-k">'+s.k+'</div><h3 class="bvi-t">'+s.t+'</h3>'+(s.s?'<p class="bvi-s">'+s.s+'</p>':'')+'</div>';
+  });
+  stage.innerHTML=h;
+  var a=document.getElementById('bviAudio'), play=document.getElementById('bviPlay'), fill=document.getElementById('bviFill');
+  function show(i){var n=stage.querySelectorAll('.bvi-scene');for(var k=0;k<n.length;k++)n[k].classList.toggle('on',+n[k].getAttribute('data-i')===i);}
+  a.addEventListener('timeupdate',function(){
+    var d=a.duration||1,f=a.currentTime/d,idx=0;
+    for(var i=0;i<scenes.length;i++){if(f>=scenes[i].f)idx=i;}
+    show(idx); fill.style.width=(f*100)+'%';
+  });
+  a.addEventListener('ended',function(){play.textContent='Repetir';});
+  window.bviOpen=function(){document.getElementById('bviOverlay').classList.add('on');a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){});play.textContent='Pausa';};
+  window.bviClose=function(){a.pause();document.getElementById('bviOverlay').classList.remove('on');};
+  window.bviToggle=function(){if(a.paused){if(a.ended)a.currentTime=0;a.play();play.textContent='Pausa';}else{a.pause();play.textContent='Reproducir';}};
+})();
+</script>
+
+</body></html>

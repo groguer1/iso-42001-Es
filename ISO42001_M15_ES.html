@@ -140,7 +140,9 @@ html,body{height:100%;overflow:hidden;font-family:'Inter',sans-serif;background:
 <div id="shell">
   <div id="progress-wrap"><div id="progress-bar"></div></div>
   <div id="topbar"><div id="course-label">ISO/IEC 42001:2023 — Lead Auditor &amp; Implementer · ES</div><div id="slide-counter">1 / 13</div></div>
-  <div id="stage"><div class="slide slide-cover active" data-index="0">
+  
+    <button class="bvi-banner" onclick="bviOpen()">&#9654;&nbsp;<strong>Resumen del bloque en v&iacute;deo</strong><span class="bvi-banner-sub">&nbsp;&middot;&nbsp;Módulos 10–18</span></button>
+    <div id="stage"><div class="slide slide-cover active" data-index="0">
 <div class="cover-badge">Módulo 15 de 18</div>
 <div class="cover-module">ISO/IEC 42001:2023 · Lead Auditor &amp; Implementer · ES</div>
 <div class="cover-clause">Módulo 15 — Crosswalk Regulatorio</div>
@@ -240,4 +242,62 @@ function toggleAcc(btn){btn.closest('.acc-item').classList.toggle('open');}
 function switchCase(btn,id){document.querySelectorAll('.case-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.case-pnl').forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById('cp-'+id).classList.add('active');}
 var C=0,TOTAL=14,QS=[3, 5, 8, 10],QA={3:false,5:false,8:false,10:false},QC={3:1,5:2,8:2,10:1},QSC={3:false,5:false,8:false,10:false},FB={3:{ok:'✅ Correcto. La AIIA (§ 6.1.4), el fairness testing (A.6.5), la documentación técnica equivalente a Model Cards (A.8.2), el registro de incidentes (A.8.4) y el canal para afectados (A.8.5) se alinean directamente con los Artículos 9, 10, 11 y 13 del EU AI Act. ISO 42001 no es equivalente completo del AI Act, pero cubre la mayoría de los requisitos sustantivos para sistemas de alto riesgo.',fail:'❌ Incorrecto. El certificado de ISO 42001 por sí solo no es suficiente para el EU AI Act — ISO 42001 no está reconocido como estándar armonizado bajo el AI Act (aunque puede convertirse en referencia en futuras actualizaciones). La empresa debe cumplir los requisitos específicos del AI Act adicionalmente, aunque ISO 42001 facilita enormemente esa conformidad.'},5:{ok:'✅ Correcto. El registro en la base de datos EU AI Act gestionada por la Comisión Europea (Art. 71) y el depósito de la declaración de conformidad UE ante la autoridad nacional de supervisión (AESIA en España, creada por el RD 729/2023) son requisitos formales sin equivalente en ISO 42001. ISO 42001 no exige ningún tipo de registro o declaración ante autoridades regulatorias.',fail:'❌ Incorrecto. La evaluación de riesgos, la documentación técnica y la supervisión humana tienen equivalentes directos en ISO 42001 (§ 6.1.2, A.8.2, A.9.4). El gap real está en los requisitos de registro y declaración formal ante autoridades regulatorias — que ISO 42001 no cubre porque es una norma voluntaria sin obligaciones regulatorias.'},8:{ok:'✅ Correcto. El reconocimiento emocional en lugares de trabajo es una prohibición absoluta del Artículo 5(1)(f) del EU AI Act con aplicación desde febrero 2025 — no hay periodo de adaptación ni exención. El SGSIA de ISO 42001 debe activar § 10.1 (NC y acción correctiva) con acción inmediata de suspensión del sistema. Continuar operando el sistema es una violación del AI Act con sanciones de hasta 35M€.',fail:'❌ Incorrecto. Las prohibiciones absolutas del Artículo 5 del AI Act no tienen periodo de adaptación. Documentar en el Risk Register y planificar una revisión anual no es una respuesta adecuada a una prohibición vigente desde febrero 2025. El SGSIA debe activar el proceso de § 10.1 con acción correctiva inmediata de suspensión del sistema.'},10:{ok:'✅ Correcto. La afirmación es parcialmente cierta pero simplifica en exceso. ISO 42001 cubre la mayoría de los requisitos sustantivos del EU AI Act para sistemas de alto riesgo (evaluación de riesgos, datos, documentación, supervisión humana, transparencia). Pero los gaps son reales: el registro en la base de datos EU AI Act, la declaración de conformidad ante AESIA, los plazos específicos de retención de logs del Art. 12 y la potencial obligación de evaluación por organismo notificado para ciertos sistemas.',fail:'❌ Incorrecto. ISO 42001 e EU AI Act no tienen equivalencia completa. Los gaps principales son requisitos formales que ISO 42001 no tiene por su naturaleza de norma voluntaria: registro ante autoridades, declaración de conformidad, y potencial evaluación por organismo notificado. Afirmar que ISO 42001 cubre todo el AI Act es incorrecto.'}},NEXT_MSG='<strong>Siguiente:</strong> Módulo 16 — Crosswalk con LGPD Brasil y regulación sectorial latinoamericana. Cómo ISO 42001 se articula con el marco regulatorio de IA emergente en Latinoamérica.',RETRY_MSG='<strong>Recomendación:</strong> Revisa el calendario del EU AI Act (slide 2), el crosswalk ISO 42001 ↔ AI Act (slide 4) y la estrategia de cumplimiento dual para España (slide 7).';
 
-initDots();updUI();</script></body></html>
+initDots();updUI();</script>
+<!-- BLOQUE-VIDEO-INTRO -->
+<div class="bvi-overlay" id="bviOverlay" role="dialog" aria-label="V&iacute;deo resumen del bloque" aria-modal="true">
+  <div class="bvi-card">
+    <button class="bvi-close" onclick="bviClose()" aria-label="Cerrar">&times;</button>
+    <div class="bvi-stage" id="bviStage"></div>
+    <div class="bvi-bar"><div class="bvi-fill" id="bviFill"></div></div>
+    <div class="bvi-ctrls">
+      <button class="bvi-play" id="bviPlay" onclick="bviToggle()">Pausa</button>
+      <span class="bvi-label">Resumen · Módulos 10–18</span>
+    </div>
+    <audio id="bviAudio" src="media/bloque-3.mp3" preload="metadata"></audio>
+  </div>
+</div>
+<style>
+.bvi-banner{display:block;width:calc(100% + 24px);margin:8px -12px 0;border:none;cursor:pointer;background:#5B4B8A;color:#fff;padding:9px 14px;font:600 13.5px/1.35 Inter,system-ui,sans-serif;text-align:center;flex-shrink:0;letter-spacing:.2px}
+.bvi-banner:hover{background:#4a3d73}
+.bvi-banner strong{font-weight:800}
+.bvi-banner-sub{opacity:.82;font-weight:600}
+.bvi-overlay{position:fixed;inset:0;z-index:9999;background:rgba(15,20,30,.74);display:none;align-items:center;justify-content:center;padding:18px}
+.bvi-overlay.on{display:flex}
+.bvi-card{position:relative;width:min(760px,96vw);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.45);font-family:Inter,system-ui,sans-serif}
+.bvi-close{position:absolute;top:6px;right:12px;z-index:5;background:transparent;border:none;font-size:28px;line-height:1;color:#54657A;cursor:pointer}
+.bvi-stage{position:relative;aspect-ratio:16/9;background:#fff;border-bottom:1px solid #E3E9EF}
+.bvi-stage::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:#5B4B8A;z-index:2}
+.bvi-scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 8%;opacity:0;transition:opacity .5s}
+.bvi-scene.on{opacity:1}
+.bvi-k{font:700 12px/1 Inter,sans-serif;letter-spacing:3px;color:#5B4B8A;margin-bottom:14px;text-transform:uppercase}
+.bvi-t{font-family:'DM Serif Display',Georgia,serif;color:#1A3A5C;font-weight:400;font-size:clamp(22px,4.6vw,38px);line-height:1.14;margin:0}
+.bvi-s{color:#54657A;font-size:clamp(14px,2.5vw,18px);margin-top:12px;max-width:44ch}
+.bvi-bar{height:6px;background:#E3E9EF}
+.bvi-fill{height:100%;width:0;background:#5B4B8A;transition:width .25s linear}
+.bvi-ctrls{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.bvi-play{background:#E85820;color:#fff;border:none;border-radius:7px;padding:9px 18px;font:700 14px Inter,sans-serif;cursor:pointer}
+.bvi-label{color:#54657A;font-size:13px}
+</style>
+<script>
+(function(){
+  var scenes = [{"f": 0.0, "k": "ISO 42001 · Bloque 3", "t": "Auditar y certificar", "s": "Módulos 10 a 18"}, {"f": 0.14, "k": "Módulos 10-12", "t": "Auditar el sistema", "s": "Del terreno al informe final"}, {"f": 0.38, "k": "Módulos 13-14", "t": "Casos reales", "s": "AWS, Microsoft y KPMG"}, {"f": 0.56, "k": "Módulo 15", "t": "Tres marcos, una estrategia", "s": "EU AI Act, NIST e ISO 42001"}, {"f": 0.72, "k": "Módulos 16-17", "t": "Latinoamérica y herramientas", "s": "LGPD, PL 2338 y el Lead Implementer"}, {"f": 0.88, "k": "Módulo 18", "t": "Preparación final", "s": "30 preguntas tipo examen · cursosiso.com"}];
+  var stage=document.getElementById('bviStage'), h='';
+  scenes.forEach(function(s,i){
+    h+='<div class="bvi-scene'+(i===0?' on':'')+'" data-i="'+i+'"><div class="bvi-k">'+s.k+'</div><h3 class="bvi-t">'+s.t+'</h3>'+(s.s?'<p class="bvi-s">'+s.s+'</p>':'')+'</div>';
+  });
+  stage.innerHTML=h;
+  var a=document.getElementById('bviAudio'), play=document.getElementById('bviPlay'), fill=document.getElementById('bviFill');
+  function show(i){var n=stage.querySelectorAll('.bvi-scene');for(var k=0;k<n.length;k++)n[k].classList.toggle('on',+n[k].getAttribute('data-i')===i);}
+  a.addEventListener('timeupdate',function(){
+    var d=a.duration||1,f=a.currentTime/d,idx=0;
+    for(var i=0;i<scenes.length;i++){if(f>=scenes[i].f)idx=i;}
+    show(idx); fill.style.width=(f*100)+'%';
+  });
+  a.addEventListener('ended',function(){play.textContent='Repetir';});
+  window.bviOpen=function(){document.getElementById('bviOverlay').classList.add('on');a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){});play.textContent='Pausa';};
+  window.bviClose=function(){a.pause();document.getElementById('bviOverlay').classList.remove('on');};
+  window.bviToggle=function(){if(a.paused){if(a.ended)a.currentTime=0;a.play();play.textContent='Pausa';}else{a.pause();play.textContent='Reproducir';}};
+})();
+</script>
+
+</body></html>
